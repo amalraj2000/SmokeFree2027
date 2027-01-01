@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { DEFAULT_ROUTINES } from "./routines";
+import { DEFAULT_ROUTINES, ROUTINES, isRoutineId } from "./routines";
 import type { AppData, Entry, Routine, RoutineId } from "./types";
 
 export const STORAGE_KEY = "smokefree-2027:v1";
@@ -62,7 +62,7 @@ function toWorkouts(v: unknown): AppData["workouts"] {
   return Object.fromEntries(
     Object.entries(v).map(([day, ids]) => [
       day,
-      Array.isArray(ids) ? ids.filter((id): id is RoutineId => id === "run" || id === "gym") : [],
+      Array.isArray(ids) ? [...new Set(ids.filter(isRoutineId))] : [],
     ])
   );
 }
@@ -85,10 +85,12 @@ export function parseData(raw: unknown): AppData | null {
     entries: Array.isArray(raw.entries)
       ? raw.entries.map(toEntry).filter((e): e is Entry => e !== null).sort((a, b) => b.at - a.at)
       : [],
-    routines: {
-      run: toRoutine(isObject(raw.routines) ? raw.routines.run : null, DEFAULT_ROUTINES.run),
-      gym: toRoutine(isObject(raw.routines) ? raw.routines.gym : null, DEFAULT_ROUTINES.gym),
-    },
+    routines: Object.fromEntries(
+      ROUTINES.map(({ id }) => [
+        id,
+        toRoutine(isObject(raw.routines) ? raw.routines[id] : null, DEFAULT_ROUTINES[id]),
+      ])
+    ) as AppData["routines"],
     workouts: toWorkouts(raw.workouts),
     celebrated: Array.isArray(raw.celebrated) ? raw.celebrated.filter((c): c is string => typeof c === "string") : [],
     theme: raw.theme === "light" ? "light" : "dark",

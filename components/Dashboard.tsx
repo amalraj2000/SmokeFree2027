@@ -3,7 +3,7 @@ import { BADGES } from "@/lib/milestones";
 import { formatINR, formatLife, formatNumber, getStats, splitDuration } from "@/lib/stats";
 import type { AppData } from "@/lib/types";
 import ProgressRing from "./ProgressRing";
-import TodayRoutine from "./TodayRoutine";
+import TodoSummary from "./TodoSummary";
 
 export default function Dashboard({
   data,
@@ -56,7 +56,7 @@ export default function Dashboard({
         </p>
       </section>
 
-      <TodayRoutine data={data} now={now} />
+      <TodoSummary data={data} now={now} />
 
       <section className="grid grid-cols-2 gap-3">
         {cards.map(({ label, value, icon: Icon }) => (

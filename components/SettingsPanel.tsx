@@ -5,7 +5,6 @@ import { Download, RotateCcw, Upload } from "lucide-react";
 import { parseData, update } from "@/lib/storage";
 import type { AppData, PriceMode } from "@/lib/types";
 import Modal from "./Modal";
-import RoutineSettings from "./RoutineSettings";
 
 /** Local time in the format <input type="datetime-local"> expects. */
 function toLocalInput(date: Date) {
@@ -166,8 +165,6 @@ export default function SettingsPanel({ data }: { data: AppData }) {
         )}
         <button className="btn btn-primary w-full">Save changes</button>
       </form>
-
-      <RoutineSettings routines={data.routines} />
 
       <section className="card space-y-3">
         <h3 className="font-semibold">Backup</h3>

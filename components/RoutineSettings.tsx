@@ -24,7 +24,7 @@ export default function RoutineSettings({ routines }: { routines: AppData["routi
 
   return (
     <section className="card space-y-4">
-      <h3 className="font-semibold">Routines</h3>
+      <h3 className="font-semibold">Tasks and times</h3>
       {ROUTINES.map((r) => {
         const routine = routines[r.id];
         return (

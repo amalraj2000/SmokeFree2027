@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { Award, Cigarette, Heart, Home, LifeBuoy, Moon, NotebookPen, Settings, Sun } from "lucide-react";
+import { Award, Cigarette, Heart, Home, LifeBuoy, ListTodo, Moon, NotebookPen, Settings, Sun } from "lucide-react";
 import { update, useAppData } from "@/lib/storage";
 import { useNow } from "@/lib/useNow";
 import { getStats } from "@/lib/stats";
@@ -9,6 +9,7 @@ import Dashboard from "./Dashboard";
 import HealthTimeline from "./HealthTimeline";
 import Badges from "./Badges";
 import Journal from "./Journal";
+import Todo from "./Todo";
 import SettingsPanel from "./SettingsPanel";
 import SOSModal from "./SOSModal";
 import Celebration from "./Celebration";
@@ -16,6 +17,7 @@ import InstallBanner from "./InstallBanner";
 
 const TABS = [
   { id: "home", label: "Home", icon: Home },
+  { id: "todo", label: "Todo", icon: ListTodo },
   { id: "health", label: "Health", icon: Heart },
   { id: "badges", label: "Badges", icon: Award },
   { id: "journal", label: "Journal", icon: NotebookPen },
@@ -89,6 +91,7 @@ export default function AppShell() {
             <Dashboard data={data} stats={stats} now={now} />
           </>
         )}
+        {tab === "todo" && <Todo data={data} now={now} />}
         {tab === "health" && <HealthTimeline stats={stats} />}
         {tab === "badges" && <Badges stats={stats} />}
         {tab === "journal" && <Journal entries={data.entries} />}

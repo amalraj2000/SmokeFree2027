@@ -12,7 +12,9 @@ export interface Settings {
   packSize: number;
 }
 
-export type RoutineId = "run" | "gym";
+export type RoutineId =
+  | "wake" | "water" | "run" | "breakfast" | "lunch"
+  | "coffee" | "snack" | "gym" | "dinner" | "sleep";
 
 export interface Routine {
   enabled: boolean;

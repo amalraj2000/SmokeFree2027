@@ -1,14 +1,36 @@
 import type { Routine, RoutineId } from "./types";
 
-export const ROUTINES: { id: RoutineId; name: string; emoji: string }[] = [
-  { id: "run", name: "Morning run", emoji: "🏃" },
-  { id: "gym", name: "Gym", emoji: "🏋️" },
+// In the order they happen through the day.
+const LIST: [RoutineId, string, string, string, string][] = [
+  ["wake", "Wake up", "⏰", "06:00", "06:10"],
+  ["water", "Drink morning water", "💧", "06:10", "06:20"],
+  ["run", "Morning run", "🏃", "06:30", "07:30"],
+  ["breakfast", "Breakfast", "🍳", "08:00", "08:30"],
+  ["lunch", "Lunch", "🍛", "13:00", "13:30"],
+  ["coffee", "Coffee", "☕", "16:00", "16:15"],
+  ["snack", "Evening pre-gym snack", "🍌", "19:00", "19:30"],
+  ["gym", "Gym", "🏋️", "20:00", "21:00"],
+  ["dinner", "Dinner", "🍽️", "21:15", "21:45"],
+  ["sleep", "Sleep", "😴", "22:30", "22:45"],
 ];
 
-export const DEFAULT_ROUTINES: Record<RoutineId, Routine> = {
-  run: { enabled: true, start: "06:30", end: "07:30" },
-  gym: { enabled: true, start: "20:00", end: "21:00" },
-};
+export const ROUTINES = LIST.map(([id, name, emoji]) => ({ id, name, emoji }));
+
+export const DEFAULT_ROUTINES = Object.fromEntries(
+  LIST.map(([id, , , start, end]) => [id, { enabled: true, start, end }])
+) as Record<RoutineId, Routine>;
+
+export const isRoutineId = (v: unknown): v is RoutineId => LIST.some(([id]) => id === v);
+
+/** The last `count` days, oldest first, ending today. */
+export function lastDays(now: number, count: number) {
+  return Array.from({ length: count }, (_, i) => {
+    const d = new Date(now);
+    d.setHours(12, 0, 0, 0);
+    d.setDate(d.getDate() - (count - 1 - i));
+    return { key: dayKey(d.getTime()), date: d };
+  });
+}
 
 /** Local calendar date, "YYYY-MM-DD". */
 export function dayKey(time: number) {
