@@ -4,6 +4,7 @@ import { formatINR, formatLife, formatNumber, getStats, splitDuration } from "@/
 import type { AppData } from "@/lib/types";
 import ProgressRing from "./ProgressRing";
 import TodoSummary from "./TodoSummary";
+import WaterCounter from "./WaterCounter";
 
 export default function Dashboard({
   data,
@@ -57,6 +58,7 @@ export default function Dashboard({
       </section>
 
       <TodoSummary data={data} now={now} />
+      <WaterCounter data={data} now={now} />
 
       <section className="grid grid-cols-2 gap-3">
         {cards.map(({ label, value, icon: Icon }) => (

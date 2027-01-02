@@ -41,6 +41,9 @@ export interface AppData {
   routines: Record<RoutineId, Routine>;
   /** Completed routines per local date, "YYYY-MM-DD" */
   workouts: Record<string, RoutineId[]>;
+  /** Glasses of water per local date, "YYYY-MM-DD" */
+  water: Record<string, number>;
+  waterGoal: number;
   celebrated: string[];
   theme: Theme;
   installDismissed: boolean;

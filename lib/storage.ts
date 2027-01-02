@@ -19,6 +19,8 @@ export const DEFAULT_DATA: AppData = {
   entries: [],
   routines: DEFAULT_ROUTINES,
   workouts: {},
+  water: {},
+  waterGoal: 8,
   celebrated: [],
   theme: "dark",
   installDismissed: false,
@@ -67,6 +69,13 @@ function toWorkouts(v: unknown): AppData["workouts"] {
   );
 }
 
+function toWater(v: unknown): AppData["water"] {
+  if (!isObject(v)) return {};
+  return Object.fromEntries(
+    Object.entries(v).filter((e): e is [string, number] => Number.isInteger(e[1]) && (e[1] as number) >= 0)
+  );
+}
+
 /** Validates anything read from disk or from an imported backup. */
 export function parseData(raw: unknown): AppData | null {
   if (!isObject(raw) || raw.version !== 1 || !isObject(raw.settings)) return null;
@@ -92,6 +101,8 @@ export function parseData(raw: unknown): AppData | null {
       ])
     ) as AppData["routines"],
     workouts: toWorkouts(raw.workouts),
+    water: toWater(raw.water),
+    waterGoal: Math.round(positive(raw.waterGoal, DEFAULT_DATA.waterGoal)),
     celebrated: Array.isArray(raw.celebrated) ? raw.celebrated.filter((c): c is string => typeof c === "string") : [],
     theme: raw.theme === "light" ? "light" : "dark",
     installDismissed: raw.installDismissed === true,

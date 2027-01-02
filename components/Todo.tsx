@@ -8,6 +8,7 @@ import type { AppData, RoutineId } from "@/lib/types";
 import ProgressRing from "./ProgressRing";
 import RoutineSettings from "./RoutineSettings";
 import TodoTracking from "./TodoTracking";
+import WaterCounter from "./WaterCounter";
 
 const VIEWS = ["List", "Tracking", "Edit"] as const;
 
@@ -41,7 +42,25 @@ export default function Todo({ data, now }: { data: AppData; now: number }) {
         ))}
       </div>
 
-      {view === "Edit" && <RoutineSettings routines={data.routines} />}
+      {view === "Edit" && (
+        <>
+          <label className="card block text-sm">
+            Daily water goal (glasses)
+            <select
+              className="field mt-1"
+              value={data.waterGoal}
+              onChange={(e) => update((d) => ({ ...d, waterGoal: Number(e.target.value) }))}
+            >
+              {Array.from({ length: 13 }, (_, i) => i + 4).map((n) => (
+                <option key={n} value={n}>
+                  {n}
+                </option>
+              ))}
+            </select>
+          </label>
+          <RoutineSettings routines={data.routines} />
+        </>
+      )}
       {view === "Tracking" && <TodoTracking data={data} now={now} />}
 
       {view === "List" && (
@@ -62,6 +81,8 @@ export default function Todo({ data, now }: { data: AppData; now: number }) {
               </button>
             </div>
           </section>
+
+          <WaterCounter data={data} now={now} />
 
           {active.length === 0 && <p className="text-sm text-muted">No tasks switched on. Turn some on under Edit.</p>}
           <ul className="space-y-2">
